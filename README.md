@@ -1,4 +1,5 @@
 # Seasonal Colour Filter
+https://thomascallow.github.io/ColourFilter/
 
 Dim or hide products on shopping sites that fall outside your seasonal colour palette
 (12-season system: Light/True/Bright Spring, Light/True/Soft Summer, Soft/True/Deep Autumn, Deep/True/Bright Winter).
