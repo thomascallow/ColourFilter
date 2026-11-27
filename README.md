@@ -18,16 +18,6 @@ swatches, product names and product photos, and runs entirely on your device wit
 Both builds share the same code (`src/core`). The only UI is a floating button + panel inside the page, so desktop
 and mobile behave identically. On desktop the toolbar icon also toggles the panel.
 
-## Deploy with GitHub
-
-1. Create a repo and push this folder to `main`.
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-3. The workflow (`.github/workflows/build.yml`) runs tests, builds, deploys the site to
-   `https://<you>.github.io/<repo>/`, and uploads `seasonal-colour-filter.zip` as a run artifact.
-4. To publish the zip: create a **Release**; the workflow attaches the zip to it.
-
-The Pages site contains the bookmarklet (`scf.js`), install instructions, a palette gallery and a colour tester.
-
 ## Install
 
 **Chrome / Edge:** download and unzip the extension zip → `chrome://extensions` (or `edge://extensions`) →
