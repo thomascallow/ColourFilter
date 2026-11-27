@@ -1,71 +1,488 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seasonal Colour Filter</title>
-<style>
-  :root{--bg:#fff;--fg:#1c1b1f;--mut:#6b6872;--line:#e3e0e8;--acc:#6d4aff;--chip:#f3f1f7}
-  @media (prefers-color-scheme:dark){:root{--bg:#18171c;--fg:#f2f0f6;--mut:#a9a5b3;--line:#3a3842;--acc:#8c73ff;--chip:#25232b}}
-  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
-  h1{font-size:28px;margin:.2em 0}h2{margin-top:2em;font-size:20px}h3{margin:1.2em 0 .3em;font-size:15px;color:var(--mut)}
-  .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
-  code,pre{background:var(--chip);border-radius:6px;font-size:13px}code{padding:2px 5px}pre{padding:10px;overflow:auto}
-  .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-  .dot{display:inline-block;border-radius:50%;border:1px solid rgba(0,0,0,.2);vertical-align:middle;margin:1px}
-  .dots{display:flex;flex-wrap:wrap;gap:2px}.sname{font-weight:600;margin:10px 0 3px}.sname small{font-weight:400;color:var(--mut)}
-  table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 8px;border-bottom:1px solid var(--line)}tr.ok td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
-  input[type=color]{width:56px;height:40px;border:0;padding:0;background:none;vertical-align:middle}
-  input[type=text]{width:110px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
-  table{display:block;overflow-x:auto}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ColourFilter | Shop your season</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f3eb;
+      --fg: #263b34;
+      --mut: #52645b;
+      --line: #dddfd4;
+      --acc: #284b3a;
+      --chip: #e7eee3;
+      --paper: #fffdf8;
+      --focus: #b37439;
+      font: 16px/1.55 system-ui, sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg)
+    }
+
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 28px 24px 48px
+    }
+
+    a {
+      color: #285a49;
+      text-underline-offset: 3px
+    }
+
+    p {
+      color: var(--mut);
+      margin: 0 0 16px
+    }
+
+    p:last-child {
+      margin-bottom: 0
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .brand,
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase
+    }
+
+    .brand {
+      color: var(--fg);
+      text-decoration: none
+    }
+
+    .tag {
+      font-size: 12px
+    }
+
+    .hero {
+      padding: 40px 0 30px
+    }
+
+    .hero h1 {
+      font: 400 clamp(42px, 7vw, 78px)/1.05 Georgia, serif;
+      letter-spacing: -.05em;
+      margin: 8px 0 18px
+    }
+
+    .hero p {
+      max-width: 650px
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center
+    }
+
+    .ribbon {
+      display: flex;
+      height: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 26px 0 0;
+      max-width: 340px
+    }
+
+    .ribbon span {
+      flex: 1
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      min-width: 0
+    }
+
+    .stack {
+      display: grid;
+      gap: 20px;
+      min-width: 0
+    }
+
+    .section-title {
+      font: 400 34px/1.15 Georgia, serif;
+      letter-spacing: -.025em;
+      margin: 32px 0 10px
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 8px 0 12px
+    }
+
+    h3 {
+      font: 400 26px Georgia, serif;
+      margin: 22px 0 4px
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: var(--acc);
+      color: #fff;
+      text-decoration: none;
+      font: 650 14px/1.4 system-ui, sans-serif;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: center
+    }
+
+    .btn:hover {
+      background: #365d48
+    }
+
+    .btn.secondary {
+      background: var(--chip);
+      color: var(--fg);
+      border-color: var(--line)
+    }
+
+    .btn.secondary:hover {
+      background: #dce7d9
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px
+    }
+
+    details {
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 650
+    }
+
+    ol {
+      padding-left: 22px;
+      color: var(--mut)
+    }
+
+    li+li {
+      margin-top: 8px
+    }
+
+    code,
+    pre {
+      background: var(--chip);
+      border-radius: 6px;
+      font-size: 12px
+    }
+
+    code {
+      padding: 2px 5px;
+      overflow-wrap: anywhere
+    }
+
+    pre {
+      padding: 12px;
+      overflow: auto;
+      max-width: 100%
+    }
+
+    .note {
+      font-size: 13px;
+      background: #f0eadb;
+      padding: 12px;
+      border-radius: 8px
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0
+    }
+
+    .controls label {
+      font-size: 13px;
+      font-weight: 650
+    }
+
+    input[type=color] {
+      width: 56px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px;
+      background: var(--paper);
+      cursor: pointer
+    }
+
+    input[type=text] {
+      width: 112px;
+      max-width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--fg);
+      font: inherit
+    }
+
+    .table-wrap {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+      text-align: left;
+      white-space: nowrap
+    }
+
+    th {
+      color: var(--mut);
+      font-weight: 650;
+      font-size: 11px
+    }
+
+    td,
+    th {
+      padding: 9px 7px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    td:nth-child(3),
+    th:nth-child(3) {
+      text-align: right
+    }
+
+    tr.ok td {
+      background: var(--chip)
+    }
+
+    tr.ok td:last-child {
+      font-weight: 700
+    }
+
+    .dot {
+      display: inline-block;
+      border-radius: 5px;
+      border: 1px solid #0002;
+      vertical-align: middle;
+      margin: 1px
+    }
+
+    .dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px
+    }
+
+    .dots .dot {
+      width: 24px !important;
+      height: 30px !important;
+      margin: 0
+    }
+
+    .sname {
+      font-weight: 650;
+      margin-bottom: 8px;
+      font-size: 14px
+    }
+
+    .sname small {
+      font-weight: 400;
+      color: var(--mut)
+    }
+
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px
+    }
+
+    #gallery h3 {
+      grid-column: 1/-1
+    }
+
+    .season {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 0
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--mut)
+    }
+
+    @media(max-width:850px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      #gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:520px) {
+      main {
+        padding: 20px 14px 32px
+      }
+
+      .card {
+        padding: 18px
+      }
+
+      .hero {
+        padding-top: 28px
+      }
+
+      #gallery {
+        grid-template-columns: 1fr
+      }
+
+      .tag {
+        text-align: right
+      }
+
+      .controls {
+        flex-wrap: wrap
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
-  <h1>Seasonal Colour Filter</h1>
-  <p>Pick your seasonal colour palette and dim or hide products on shopping sites that fall outside it. Colours are read from swatches, product names and (as a fallback) the product photos. Everything runs on your device.</p>
-
-  <h2>Mobile: bookmarklet</h2>
-  <div class="card">
-    <p>Chrome on Android/iOS has no extension support, so use a bookmarklet. Drag this to your bookmarks bar (desktop) or see the steps below.</p>
-    <p><a id="bm" class="btn" href="#">Seasonal Filter</a></p>
-    <details><summary>Add it on a phone</summary>
-      <ol>
-        <li>Bookmark this page, then edit the bookmark: rename it “Seasonal Filter”.</li>
-        <li>Replace its URL with the code below (copy it with the button).</li>
-        <li>On a shopping site, open the address bar, type “Seasonal”, and tap the bookmark. A floating button appears.</li>
-      </ol>
-      <p><button id="copy" class="btn" type="button">Copy bookmarklet code</button></p>
-      <pre id="code" style="white-space:pre-wrap;word-break:break-all"></pre>
-      <p style="color:var(--mut);font-size:14px">Some sites block loading external scripts (strict Content-Security-Policy), and bookmarklet settings are stored per site. The browser extension avoids both limits.</p>
-    </details>
-  </div>
-
-  <h2>Desktop: extension</h2>
-  <div class="card">
-    <p>Download <code>seasonal-colour-filter.zip</code> from the repository's latest <em>Release</em> or the <em>Actions</em> run artifacts, then follow the README to load it in Chrome, Edge or Safari.</p>
-  </div>
-
-  <h2>Try the palette matcher</h2>
-  <p>Check which seasons a colour matches (distance from the nearest swatch, “normal” tolerance).</p>
-  <p><input id="picker" type="color" value="#7b9a78"> <input id="hex" type="text" value="#7b9a78" maxlength="7" aria-label="Hex colour"></p>
-  <table><tbody id="rank"></tbody></table>
-
-  <h2>Palettes</h2>
-  <p style="color:var(--mut)">Approximate starting points. Edit <code>src/core/palettes.js</code> to tune them.</p>
-  <div id="gallery"></div>
-</main>
-<script>
-  (function(){
-    var base = location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
-    var code = "javascript:(function(){var s=document.createElement('script');s.src='"+base+"scf.js?'+Date.now();document.body.appendChild(s)})()";
-    document.getElementById('bm').href = code;
-    document.getElementById('code').textContent = code;
-    document.getElementById('copy').onclick = function(){ navigator.clipboard.writeText(code).then(function(){ document.getElementById('copy').textContent='Copied ✓'; }); };
-    document.getElementById('bm').onclick = function(e){ if (location.protocol !== 'javascript:') e.preventDefault(); alert('Drag this button to your bookmarks bar rather than clicking it here.'); };
-  })();
-</script>
-<script src="demo.js"></script>
+  <main>
+    <header><a class="brand" href="./">ColourFilter</a><a class="tag"
+        href="https://thomascallow.github.io/FindMySeason/">FindMySeason ↗</a></header>
+    <section class="hero">
+      <div class="eyebrow">Personal colour • considered shopping</div>
+      <h1>Shop your season.</h1>
+      <p>Discover clothing that complements your seasonal palette. ColourFilter dims or hides products outside your
+        chosen colours using swatches, product names and, when needed, photos. Processing takes place on your device.
+      </p>
+      <div class="actions"><a class="btn" href="#install">Get ColourFilter</a><a class="btn secondary"
+          href="https://thomascallow.github.io/FindMySeason/">Find my season</a></div>
+      <div class="ribbon" aria-hidden="true"><span style="background:#c3a36e"></span><span
+          style="background:#a9b6aa"></span><span style="background:#bd8071"></span><span
+          style="background:#576d83"></span></div>
+    </section>
+    <div class="layout" id="install">
+      <div class="stack">
+        <section class="card">
+          <div class="eyebrow">01 / Mobile</div>
+          <h2>Install the bookmarklet</h2>
+          <p>Use a bookmarklet on mobile Chrome, or drag this button to your desktop bookmarks bar.</p><a id="bm"
+            class="btn" href="#">Seasonal Filter</a>
+          <details>
+            <summary>Add it on a phone</summary>
+            <ol>
+              <li>Bookmark this page and rename the bookmark “Seasonal Filter”.</li>
+              <li>Replace its URL with the code below.</li>
+              <li>Open a shopping site, type “Seasonal” in the address bar and tap the bookmark. A floating button
+                appears.</li>
+            </ol>
+            <p><button id="copy" class="btn secondary" type="button">Copy bookmarklet code</button></p>
+            <pre id="code" style="white-space:pre-wrap;word-break:break-all"></pre>
+            <p class="note">Some sites block external scripts. Bookmarklet settings are stored per site; the extension
+              avoids these limitations.</p>
+          </details>
+        </section>
+        <section class="card">
+          <div class="eyebrow">02 / Desktop</div>
+          <h2>Install the extension</h2>
+          <p>Download <code>seasonal-colour-filter.zip</code> from the repository's release or Actions artifacts, then
+            follow the README to install it in Chrome, Edge or Safari.</p>
+          <div class="actions"><a class="btn"
+              href="https://github.com/thomascallow/ColourFilter/releases">Releases</a><a class="btn secondary"
+              href="https://github.com/thomascallow/ColourFilter/actions">Build artifacts</a><a
+              href="https://github.com/thomascallow/ColourFilter#install">Installation guide</a></div>
+        </section>
+      </div>
+      <section class="card">
+        <div class="eyebrow">03 / Explore</div>
+        <h2>Try the palette matcher</h2>
+        <p>Choose a colour to compare it with the twelve seasonal palettes at normal tolerance.</p>
+        <div class="controls"><label for="picker">Colour</label><input id="picker" type="color" value="#7b9a78"><label
+            for="hex">Hex</label><input id="hex" type="text" value="#7b9a78" maxlength="7" spellcheck="false"></div>
+        <div class="table-wrap">
+          <table aria-label="Seasonal colour matches">
+            <thead>
+              <tr>
+                <th scope="col">Season</th>
+                <th scope="col">Nearest</th>
+                <th scope="col">Distance</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody id="rank"></tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:16px">Lower distance means a closer colour match. Palette matches are
+          approximate, not personal colour diagnoses.</p>
+      </section>
+    </div>
+    <section aria-labelledby="palette-title">
+      <h2 class="section-title" id="palette-title">The seasonal palettes</h2>
+      <p>Explore the twelve palettes used by ColourFilter. These are approximate starting points.</p>
+      <div id="gallery"></div>
+    </section>
+    <footer><span>ColourFilter • On-device colour matching</span><span><a
+          href="https://thomascallow.github.io/FindMySeason/">FindMySeason</a> · <a
+          href="https://github.com/thomascallow/ColourFilter">Source code</a></span></footer>
+  </main>
+  <script>
+    (function () {
+      var base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+      var code = "javascript:(function(){var s=document.createElement('script');s.src='" + base + "scf.js?'+Date.now();document.body.appendChild(s)})()";
+      document.getElementById('bm').href = code;
+      document.getElementById('code').textContent = code;
+      document.getElementById('copy').onclick = function () {navigator.clipboard.writeText(code).then(function () {document.getElementById('copy').textContent = 'Copied ✓';});};
+      document.getElementById('bm').onclick = function (e) {if (location.protocol !== 'javascript:') e.preventDefault(); alert('Drag this button to your bookmarks bar rather than clicking it here.');};
+    })();
+  </script>
+  <script src="demo.js"></script>
 </body>
+
 </html>
