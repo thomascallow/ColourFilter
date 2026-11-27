@@ -3,7 +3,7 @@
 Dim or hide products on shopping sites that fall outside your seasonal colour palette
 (12-season system: Light/True/Bright Spring, Light/True/Soft Summer, Soft/True/Deep Autumn, Deep/True/Bright Winter).
 
-This is a **proof of concept**. It works on any site using heuristics, reads colours from
+This is a **proof of concept**. It should work on any site using heuristics, it reads colours from
 swatches, product names and product photos, and runs entirely on your device with no data shared.
 
 ## Where it runs
