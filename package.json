@@ -1,0 +1,17 @@
+{
+  "name": "seasonal-colour-filter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Filter shopping sites by your seasonal colour palette (extension + bookmarklet).",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node esbuild.config.mjs",
+    "test": "node --test test/*.test.js",
+    "package": "npm run build && cd dist/extension && zip -r ../seasonal-colour-filter.zip ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0"
+  }
+}

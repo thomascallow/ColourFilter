@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasonal Colour Filter</title>
+<style>
+  :root{--bg:#fff;--fg:#1c1b1f;--mut:#6b6872;--line:#e3e0e8;--acc:#6d4aff;--chip:#f3f1f7}
+  @media (prefers-color-scheme:dark){:root{--bg:#18171c;--fg:#f2f0f6;--mut:#a9a5b3;--line:#3a3842;--acc:#8c73ff;--chip:#25232b}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+  h1{font-size:28px;margin:.2em 0}h2{margin-top:2em;font-size:20px}h3{margin:1.2em 0 .3em;font-size:15px;color:var(--mut)}
+  .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+  code,pre{background:var(--chip);border-radius:6px;font-size:13px}code{padding:2px 5px}pre{padding:10px;overflow:auto}
+  .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+  .dot{display:inline-block;border-radius:50%;border:1px solid rgba(0,0,0,.2);vertical-align:middle;margin:1px}
+  .dots{display:flex;flex-wrap:wrap;gap:2px}.sname{font-weight:600;margin:10px 0 3px}.sname small{font-weight:400;color:var(--mut)}
+  table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 8px;border-bottom:1px solid var(--line)}tr.ok td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+  input[type=color]{width:56px;height:40px;border:0;padding:0;background:none;vertical-align:middle}
+  input[type=text]{width:110px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+  table{display:block;overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>Seasonal Colour Filter</h1>
+  <p>Pick your seasonal colour palette and dim or hide products on shopping sites that fall outside it. Colours are read from swatches, product names and (as a fallback) the product photos. Everything runs on your device.</p>
+
+  <h2>Mobile: bookmarklet</h2>
+  <div class="card">
+    <p>Chrome on Android/iOS has no extension support, so use a bookmarklet. Drag this to your bookmarks bar (desktop) or see the steps below.</p>
+    <p><a id="bm" class="btn" href="#">Seasonal Filter</a></p>
+    <details><summary>Add it on a phone</summary>
+      <ol>
+        <li>Bookmark this page, then edit the bookmark: rename it “Seasonal Filter”.</li>
+        <li>Replace its URL with the code below (copy it with the button).</li>
+        <li>On a shopping site, open the address bar, type “Seasonal”, and tap the bookmark. A floating button appears.</li>
+      </ol>
+      <p><button id="copy" class="btn" type="button">Copy bookmarklet code</button></p>
+      <pre id="code" style="white-space:pre-wrap;word-break:break-all"></pre>
+      <p style="color:var(--mut);font-size:14px">Some sites block loading external scripts (strict Content-Security-Policy), and bookmarklet settings are stored per site. The browser extension avoids both limits.</p>
+    </details>
+  </div>
+
+  <h2>Desktop: extension</h2>
+  <div class="card">
+    <p>Download <code>seasonal-colour-filter.zip</code> from the repository's latest <em>Release</em> or the <em>Actions</em> run artifacts, then follow the README to load it in Chrome, Edge or Safari.</p>
+  </div>
+
+  <h2>Try the palette matcher</h2>
+  <p>Check which seasons a colour matches (distance from the nearest swatch, “normal” tolerance).</p>
+  <p><input id="picker" type="color" value="#7b9a78"> <input id="hex" type="text" value="#7b9a78" maxlength="7" aria-label="Hex colour"></p>
+  <table><tbody id="rank"></tbody></table>
+
+  <h2>Palettes</h2>
+  <p style="color:var(--mut)">Approximate starting points. Edit <code>src/core/palettes.js</code> to tune them.</p>
+  <div id="gallery"></div>
+</main>
+<script>
+  (function(){
+    var base = location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+    var code = "javascript:(function(){var s=document.createElement('script');s.src='"+base+"scf.js?'+Date.now();document.body.appendChild(s)})()";
+    document.getElementById('bm').href = code;
+    document.getElementById('code').textContent = code;
+    document.getElementById('copy').onclick = function(){ navigator.clipboard.writeText(code).then(function(){ document.getElementById('copy').textContent='Copied ✓'; }); };
+    document.getElementById('bm').onclick = function(e){ if (location.protocol !== 'javascript:') e.preventDefault(); alert('Drag this button to your bookmarks bar rather than clicking it here.'); };
+  })();
+</script>
+<script src="demo.js"></script>
+</body>
+</html>
